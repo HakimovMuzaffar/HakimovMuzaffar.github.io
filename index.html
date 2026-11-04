@@ -8,6 +8,8 @@
 <meta property="og:title" content="Hakimov Muzaffar — Full-stack dasturchi">
 <meta property="og:description" content="Frontenddan backendgacha — to'liq veb-yechimlar.">
 <meta name="theme-color" content="#07080c">
+<script>(function(){var d=document.documentElement;try{if(!matchMedia('(prefers-reduced-motion:reduce)').matches){d.classList.add('pb','pbx');setTimeout(function(){d.classList.remove('pb')},45000)}}catch(e){}})()</script>
+<noscript><style>html.pb main,html.pb footer,html.pb nav .logo,html.pb nav .nav-links,html.pb nav .nav-cta,html.pb nav .burger{visibility:visible!important}</style></noscript>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Unbounded:wght@300;500;700;900&display=swap" rel="stylesheet">
@@ -351,6 +353,57 @@ kbd{font-family:var(--mono);font-size:10.5px;border:1px solid var(--line2);paddi
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .rv,.fade{opacity:1;transform:none}
+}
+
+/* ================= AGENTS BUILD INTRO ================= */
+html.pbx .fade{animation:none;opacity:1;transform:none}
+html.pb,html.pb body{scroll-behavior:auto;overflow-anchor:none}
+html.pb .rv{transition:none}
+html.pb main,html.pb footer,
+html.pb nav .logo,html.pb nav .nav-links,html.pb nav .nav-cta,html.pb nav .burger{visibility:hidden}
+html.pb .pb-t{visibility:hidden}
+html.pb .pb-t.pb-in{visibility:visible}
+
+.pb-layer{position:fixed;inset:0;z-index:9994;pointer-events:none;overflow:hidden}
+.pb-scan{position:absolute;left:0;right:0;top:0;height:2px;background:var(--acc);box-shadow:0 0 22px 4px rgba(var(--acc-rgb),.55),0 -40px 60px rgba(var(--acc-rgb),.12);opacity:0}
+.pb-scan.go{animation:pbscan .7s linear forwards}
+@keyframes pbscan{0%{top:0;opacity:1}90%{opacity:1}100%{top:100%;opacity:0}}
+
+.pb-sel{position:absolute;left:0;top:0;border:1px solid var(--c,#4c8dff);transition:opacity .25s;will-change:transform,width,height}
+.pb-sel.img{background:var(--cf,rgba(120,140,180,.22))}
+.pb-sel i{position:absolute;width:7px;height:7px;margin:-4px 0 0 -4px;background:#fff;border:1px solid var(--c,#4c8dff)}
+.pb-sel i:nth-child(1){left:0;top:0}
+.pb-sel i:nth-child(2){left:100%;top:0}
+.pb-sel i:nth-child(3){left:0;top:100%}
+.pb-sel i:nth-child(4){left:100%;top:100%}
+.pb-sel em{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:9px;padding:3px 6px;border-radius:3px;background:var(--c,#4c8dff);color:#fff;font:500 9px/1 var(--mono);font-style:normal;white-space:nowrap}
+
+.pb-ag{position:absolute;left:0;top:0;opacity:0;transition:opacity .35s;will-change:transform}
+.pb-ag.on{opacity:1}
+.pb-ag.off{opacity:0}
+.pb-ag svg{display:block;width:18px;height:18px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.55))}
+.pb-ag b{position:absolute;left:13px;top:15px;padding:3px 6px;border-radius:3px 8px 8px 8px;background:var(--c);color:#fff;font:500 9.5px/1 var(--mono);white-space:nowrap;text-shadow:0 1px 1px rgba(0,0,0,.35)}
+
+.pb-hud{position:fixed;left:50%;bottom:20px;z-index:9996;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 24px);padding:8px 8px 8px 16px;border:1px solid var(--line2);border-radius:999px;background:rgba(17,20,28,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 16px 44px -12px rgba(0,0,0,.8);font:11px/1 var(--mono);color:var(--muted);white-space:nowrap;opacity:0;transform:translate(-50%,24px);pointer-events:none;transition:opacity .4s,transform .55s var(--ease)}
+.pb-hud.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.pb-hud b{color:var(--text);font-weight:500}
+.pb-dots{display:flex}
+.pb-dots i{width:10px;height:10px;margin-left:-3px;border-radius:50%;border:1.5px solid #11141c;background:var(--c)}
+.pb-dots i:first-child{margin-left:0}
+.pb-track{width:110px;height:3px;border-radius:2px;background:var(--line2);overflow:hidden}
+.pb-track i{display:block;width:0;height:100%;background:var(--acc);transition:width .15s linear}
+.pb-st{color:var(--acc);min-width:118px}
+.pb-hud button{height:26px;padding:0 11px;border:1px solid var(--line2);border-radius:999px;color:var(--text);font:inherit;transition:border-color .25s,color .25s,background .25s}
+.pb-hud button:hover{border-color:var(--acc);color:var(--acc)}
+.pb-hud button.on{background:var(--acc-soft);border-color:var(--acc);color:var(--acc)}
+.pb-hud button.x{width:26px;padding:0}
+#pbReplay{display:inline-flex;align-items:center;color:var(--muted);transition:color .3s}
+#pbReplay:hover{color:var(--acc)}
+@media (max-width:700px){
+  .pb-hud{gap:9px;bottom:12px;padding-left:12px}
+  .pb-dots,.pb-st{display:none}
+  .pb-track{width:54px}
+  .pb-hud button{padding:0 9px}
 }
 </style>
 </head>
@@ -729,6 +782,7 @@ kbd{font-family:var(--mono);font-size:10.5px;border:1px solid var(--line2);paddi
   <div class="ft-soc">
     <a href="https://github.com/HakimovMuzaffar" target="_blank" rel="noopener">GitHub</a>
     <a href="https://t.me/theweb_1" target="_blank" rel="noopener">Telegram</a>
+    <button type="button" class="top-btn" id="pbReplay" title="Intro effektini qayta ko'rsatish">↻ Intro</button>
     <a href="#top" class="top-btn">Yuqoriga ↑</a>
   </div>
 </footer>
@@ -791,7 +845,7 @@ if(fine&&!reduce){const bg=$('#heroBg'),av=$('#av');
 const cObs=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cObs.disconnect();
   $$('[data-to]').forEach(el=>{const to=+el.dataset.to,t0=performance.now(),dur=1200;
     (function f(t){const p=Math.min((t-t0)/dur,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)})}),{threshold:.3});
-cObs.observe($('#stats'));
+if(!document.documentElement.classList.contains('pb'))cObs.observe($('#stats'));
 
 /* marquee duplicate */
 const mt=$('#mqTrack');mt.innerHTML+=mt.innerHTML;
@@ -975,6 +1029,366 @@ addEventListener('keydown',e=>{if(e.target===inp)return;const k=e.key.length===1
 
 console.log('%c Salom, dasturchi! 👋 ','background:#ff2bd6;color:#000;font:600 14px monospace;padding:6px 10px');
 console.log('%cKodni ko\'ryapsizmi? Birga ishlaylik → t.me/theweb_1','color:#a3a5b3;font:12px monospace');
+})();
+</script>
+<script>
+/* ================= AGENTS BUILD INTRO =================
+   Sahifa ochilganda 24 ta "agent" kursor sahifani qatlam-qatlam yig'adi.
+   Boshqaruv: pastdagi panel (Tur / tezlik / qayta / yopish). */
+(()=>{
+const root=document.documentElement;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reBtn=$('#pbReplay');
+const canRun=!matchMedia('(prefers-reduced-motion:reduce)').matches&&window.IntersectionObserver&&Element.prototype.animate;
+if(!canRun){root.classList.remove('pb');reBtn&&reBtn.remove();return}
+
+const COLORS=['#ff2bd6','#4c8dff','#ff4d4d','#27d3c3','#ffc233','#8a5cff','#3ddc84','#ff8a3d','#38bdf8','#f472b6','#a3e635','#fb7185','#60a5fa','#c084fc','#34d399','#fbbf24','#f87171','#22d3ee','#e879f9','#facc15','#818cf8','#4ade80','#fb923c','#2dd4bf'];
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const eo=t=>1-Math.pow(1-t,3);
+const hex2rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)).join(',');
+const SPEEDS=[1,2,4,.5];
+
+/* nimalarni "yig'ish" kerak: [selektor, tur]  (text = yozib chiqiladi, box = joylanadi, img = rasm-placeholder, bg = fon) */
+const SPEC=[
+  ['.logo','box'],['.nav-links a','text'],['.nav-cta','box'],['.burger','box'],
+  ['.hero-bg','bg'],['.hero-grid','bg'],
+  ['.hero .tag','text'],['.h-name span','text'],['.h-role','text'],['.h-desc','text'],['.h-btns .btn','box'],
+  ['.av-frame','img'],['.av-c','box'],['.av-status','box'],['.av-chip','box'],
+  ['.stats','box'],['.stat-n','text'],['.stat-l','text'],
+  ['.mq','box'],
+  ['.sec .tag','text'],['.sec-h','text'],['.c-big span','text'],['.sec-hdr > p','text'],
+  ['.about-body p','text'],['.quote','box'],['.code','box'],['.code-top','box'],['.code pre .l','text'],
+  ['.wc','box'],['.wc-top','text'],['.wc h3','text'],['.wc p','text'],['.tags span','box'],['.wc-link','text'],['.mock','img'],
+  ['.sp','img'],['.sp-l','text'],
+  ['.sg','box'],['.sg h4','text'],['.sg > p','text'],['.chip','box'],
+  ['.play-tabs .ptab','box'],['.game','img'],
+  ['.c-sub','text'],['.clink','box'],['.form','box'],['.form h4','text'],['.form > p','text'],['.ff','box'],['.chips-sel button','box'],['.form .btn','box'],['.form-note','text'],
+  ['footer','box'],['footer > span','text'],['.ft-soc a','text'],['#pbReplay','text']
+];
+
+/* ---------- holat ---------- */
+let layer,hud,H={};
+let agents=[],targets=[],jobs=[];
+let running=false,building=false,finishing=false,camBusy=false,touring=false;
+let lastSort=0,raf=0,qi=0,nextAt=0,built=0,joined=0,last=0,tourT=0,hideT=0,speed=1,spdI=0;
+
+/* ---------- yordamchilar ---------- */
+const visible=el=>el.getClientRects().length>0;
+const POS=Node.DOCUMENT_POSITION_FOLLOWING;
+const byPos=(a,b)=>{const ka=Math.floor(a.top/8),kb=Math.floor(b.top/8);
+  if(ka!==kb)return ka-kb;
+  return a.el===b.el?0:(a.el.compareDocumentPosition(b.el)&POS?-1:1)};
+function resort(){
+  if(qi>=targets.length-1)return;
+  const rest=targets.splice(qi),sy=scrollY;
+  rest.forEach(t=>{t.top=t.el.getBoundingClientRect().top+sy});
+  rest.sort(byPos);
+  targets.push(...rest);
+}
+function collect(){
+  const seen=new Set(),out=[];
+  const sy=scrollY;
+  SPEC.forEach(([sel,kind])=>$$(sel).forEach(el=>{if(seen.has(el)||!visible(el))return;seen.add(el);out.push({el,kind,top:el.getBoundingClientRect().top+sy})}));
+  /* tepadan pastga: avval sahifadagi balandligi, teng bo'lsa — ota element bolasidan oldin */
+  out.sort(byPos);
+  return out;
+}
+function trect(el){
+  const r=document.createRange();r.selectNodeContents(el);
+  const b=r.getBoundingClientRect();
+  return(b.width<1||b.height<1)?el.getBoundingClientRect():b;
+}
+const maxScroll=()=>Math.max(0,root.scrollHeight-innerHeight);
+function countUp(el){
+  const sp=el.querySelector&&el.querySelector('[data-to]');
+  if(!sp||sp.dataset.done)return;
+  sp.dataset.done='1';
+  const to=+sp.dataset.to,t0=performance.now(),dur=1000;
+  (function f(t){const p=clamp((t-t0)/dur);sp.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0);
+}
+function finalizeCounts(){$$('[data-to]').forEach(sp=>{if(!sp.dataset.done){sp.dataset.done='1';sp.textContent=sp.dataset.to}})}
+
+/* ---------- panel (HUD) ---------- */
+function mkUi(){
+  layer=document.createElement('div');layer.className='pb-layer';layer.setAttribute('aria-hidden','true');
+  layer.innerHTML='<div class="pb-scan" id="pbScan"></div>';
+  document.body.appendChild(layer);
+  hud=document.createElement('div');hud.className='pb-hud';hud.id='pbHud';
+  hud.innerHTML=`<span class="pb-dots">${COLORS.slice(0,5).map(c=>`<i style="--c:${c}"></i>`).join('')}</span>
+<span><b id="pbAg">0</b> agent</span>
+<span><b id="pbN">0</b>/<span id="pbT">0</span> qatlam</span>
+<span class="pb-track"><i id="pbBar"></i></span>
+<span class="pb-st" id="pbSt"></span>
+<button type="button" id="pbTour">Tur</button>
+<button type="button" id="pbSpd" title="Tezlik">1x</button>
+<button type="button" id="pbRe" title="Qayta ko'rsatish" aria-label="Qayta ko'rsatish">↻</button>
+<button type="button" class="x" id="pbX" aria-label="Yopish">✕</button>`;
+  document.body.appendChild(hud);
+  ['pbAg','pbN','pbT','pbBar','pbSt','pbTour','pbSpd','pbRe','pbX'].forEach(id=>H[id]=document.getElementById(id));
+  H.pbSpd.onclick=()=>{spdI=(spdI+1)%SPEEDS.length;speed=SPEEDS[spdI];H.pbSpd.textContent=speed+'x'};
+  H.pbX.onclick=()=>{if(running)skip();hideHud()};
+  H.pbRe.onclick=replay;
+  H.pbTour.onclick=tour;
+  if(reBtn)reBtn.onclick=replay;
+}
+function showHud(){clearTimeout(hideT);hud.classList.add('show')}
+function hideHud(){clearTimeout(hideT);stopTour();hud.classList.remove('show')}
+function setHud(){
+  H.pbAg.textContent=joined;
+  H.pbN.textContent=built;
+  H.pbT.textContent=targets.length;
+  H.pbBar.style.width=(targets.length?built/targets.length*100:0)+'%';
+}
+
+/* ---------- agentlar ---------- */
+function mkAgents(){
+  agents.forEach(a=>a.el.remove());agents=[];
+  const W=innerWidth,Hh=innerHeight;
+  COLORS.forEach((c,i)=>{
+    const el=document.createElement('div');el.className='pb-ag';el.style.setProperty('--c',c);
+    el.innerHTML=`<svg viewBox="0 0 18 18"><path d="M2 1.5v13l3.7-3.2 2.6 5.4 2.4-1.1-2.6-5.3h5z" fill="${c}" stroke="#fff" stroke-width="1.1" stroke-linejoin="round"/></svg><b>agent-${String(i+1).padStart(2,'0')}</b>`;
+    layer.appendChild(el);
+    const left=Math.random()<.5;
+    agents.push({el,c,rgb:hex2rgb(c),state:'wait',on:false,job:null,joinAt:0,
+      x:left?-70:W+70,y:rnd(40,Hh-40),rx:rnd(50,W-80),ry:rnd(80,Hh-80)});
+  });
+}
+const place=a=>{a.el.style.transform=`translate(${a.x.toFixed(1)}px,${a.y.toFixed(1)}px)`};
+
+function tpoint(j){
+  if(j.kind==='text'){const t=trect(j.el);return{x:t.left,y:t.top+t.height*.5}}
+  const r=j.el.getBoundingClientRect();return{x:r.left,y:r.top}
+}
+function assign(a,t,now){
+  const j={t,a,el:t.el,kind:t.kind,t0:now,state:'fly',shown:false,sel:null};
+  const tp=tpoint(j);
+  j.from={x:a.x,y:a.y};
+  j.fly=clamp(150+Math.hypot(tp.x-a.x,tp.y-a.y)*.24,150,400)/speed;
+  if(j.kind==='text'){
+    const tr=trect(j.el),cs=getComputedStyle(j.el);
+    const lh=parseFloat(cs.lineHeight)||tr.height;
+    j.lines=Math.max(1,Math.round(tr.height/lh));
+    j.chars=(j.el.textContent||'').trim().length;
+    j.work=clamp(130+j.chars*5,200,500)/speed;
+  }else{
+    j.work=(j.kind==='img'?rnd(320,440):j.kind==='bg'?320:rnd(200,320))/speed;
+  }
+  a.state='fly';a.job=j;jobs.push(j);
+}
+function startWork(j,now){
+  j.state='work';j.w0=now;
+  const a=j.a;a.state='work';
+  if(j.kind!=='bg'){
+    const f=document.createElement('div');
+    f.className='pb-sel'+(j.kind==='img'?' img':'');
+    f.style.setProperty('--c',a.c);f.style.setProperty('--cf',`rgba(${a.rgb},.2)`);
+    f.innerHTML='<i></i><i></i><i></i><i></i><em></em>';
+    layer.insertBefore(f,layer.firstChild);
+    j.sel=f;j.lab=f.lastChild;
+  }
+  if(j.kind==='text'){j.el.style.clipPath='inset(-10px 100% -10px -10px)';j.el.classList.add('pb-in')}
+  if(j.kind==='bg')reveal(j,'bg');
+}
+function reveal(j,type){
+  if(j.shown)return;j.shown=true;
+  const el=j.el;el.classList.add('pb-in');
+  const o={duration:type==='img'?340/speed:type==='bg'?650/speed:260/speed,easing:type==='bg'?'ease-out':'steps(4,end)',id:'pb'};
+  if(type==='img')el.animate([{opacity:0,filter:'blur(10px) brightness(1.8)'},{opacity:1,filter:'none'}],o);
+  else el.animate([{opacity:0},{opacity:1}],o);
+}
+function frame(j,x,y,w,h){
+  const f=j.sel;if(!f)return;
+  f.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+  f.style.width=Math.max(0,w).toFixed(1)+'px';f.style.height=Math.max(0,h).toFixed(1)+'px';
+  j.lab.textContent=`${Math.round(w)} × ${Math.round(h)}`;
+}
+function work(j,now){
+  const a=j.a,el=j.el,q=clamp((now-j.w0)/j.work);
+  if(j.kind==='text'){
+    const e=el.getBoundingClientRect(),t=trect(el);
+    const L=j.lines,rh=t.height/L,lp=q*L,k=Math.min(L-1,Math.floor(lp));
+    const nq=Math.max(4,Math.min(40,Math.round(j.chars/L)));
+    let fr=q>=1?1:clamp(lp-k);fr=Math.ceil(fr*nq)/nq;
+    if(q<1){
+      const ox=t.left-e.left,oy=t.top-e.top,xe=ox+fr*t.width,y1=oy+k*rh,y2=oy+(k+1)*rh+3;
+      el.style.clipPath=`polygon(-10px -10px,${e.width+10}px -10px,${e.width+10}px ${y1}px,${xe}px ${y1}px,${xe}px ${y2}px,-10px ${y2}px)`;
+    }
+    a.x=t.left+fr*t.width;a.y=t.top+(k+.5)*rh;
+    frame(j,t.left-3,t.top-2,t.width+6,t.height+4);
+  }else{
+    const r=el.getBoundingClientRect(),g=eo(clamp(q/.7));
+    if(j.kind!=='bg'){
+      frame(j,r.left,r.top,r.width*g,r.height*g);
+      a.x=r.left+r.width*g;a.y=r.top+r.height*g;
+      if(!j.shown&&q>=(j.kind==='img'?.7:.5))reveal(j,j.kind);
+    }else{a.x=r.left+r.width*.5;a.y=r.top+r.height*.5}
+  }
+  if(q>=1)done(j);
+}
+function done(j){
+  const a=j.a,el=j.el;
+  j.state='done';
+  if(j.kind==='text'){
+    el.style.clipPath='';
+    el.animate([{transform:'translateX(-4px)',filter:'hue-rotate(70deg)'},{transform:'translateX(3px)',filter:'none'},{transform:'none'}],{duration:170/speed,easing:'steps(3,end)',id:'pb'});
+    if(el.classList.contains('stat-n'))countUp(el);
+  }else reveal(j,j.kind);
+  if(j.sel){const f=j.sel;f.style.opacity='0';setTimeout(()=>f.remove(),280)}
+  a.state='idle';a.job=null;
+  a.rx=clamp(a.x+rnd(-160,160),30,innerWidth-80);a.ry=clamp(a.y+rnd(-110,110),70,innerHeight-70);
+  jobs.splice(jobs.indexOf(j),1);
+  built++;setHud();
+}
+
+/* ---------- kamera (avto-skroll) ---------- */
+function camera(y,dur){
+  const y0=scrollY;y=clamp(Math.round(y),0,maxScroll());camBusy=true;
+  if(dur==null)dur=clamp(560+Math.abs(y-y0)*.22,650,950)/speed;
+  const t0=performance.now();
+  (function s(now){
+    const p=clamp((now-t0)/dur);scrollTo(0,lerp(y0,y,eio(p)));
+    if(p<1&&running)requestAnimationFrame(s);else camBusy=false;
+  })(t0);
+}
+
+/* ---------- rejalashtiruvchi ---------- */
+function schedule(now){
+  if(finishing||camBusy||now<nextAt)return;
+  H.pbSt.textContent='Qurilmoqda…';
+  let guard=0;
+  while(qi<targets.length&&now>=nextAt&&guard++<6){
+    const a=agents.find(x=>x.state==='idle');
+    if(!a)break;
+    const t=targets[qi],r=t.el.getBoundingClientRect();
+    if(r.top>innerHeight-90&&scrollY<maxScroll()-2){
+      /* keyingi element ekrandan pastda: avval shu ekrandagi hamma ish tugasin, keyin skroll */
+      if(!jobs.length)camera(scrollY+r.top-innerHeight*.16);
+      return;
+    }
+    assign(a,t,now);qi++;
+    nextAt=now+rnd(10,24)/speed;
+  }
+}
+
+function step(a,now,dt){
+  if(a.state==='wait'){
+    if(now>=a.joinAt){a.state='idle';a.on=true;a.el.classList.add('on');joined++;setHud()}
+    else{place(a);return}
+  }
+  if(a.state==='idle'){
+    const k=1-Math.pow(1-.05,dt/16.7);
+    a.x+=(a.rx-a.x)*k;a.y+=(a.ry-a.y)*k;
+    if(Math.random()<.006){a.rx=clamp(a.x+rnd(-120,120),30,innerWidth-80);a.ry=clamp(a.y+rnd(-90,90),70,innerHeight-70)}
+  }else if(a.state==='fly'){
+    const j=a.job,p=clamp((now-j.t0)/j.fly),tp=tpoint(j),e=eio(p);
+    a.x=lerp(j.from.x,tp.x,e);a.y=lerp(j.from.y,tp.y,e);
+  }else if(a.state==='leave'){
+    const k=1-Math.pow(1-.07,dt/16.7);a.x+=(a.rx-a.x)*k;a.y+=(a.ry-a.y)*k;
+  }
+  place(a);
+}
+
+/* ---------- asosiy sikl ---------- */
+function tick(now){
+  if(!running)return;
+  try{
+    if(!root.classList.contains('pb')){teardown();return}
+    const dt=Math.min(64,now-(last||now));last=now;
+    if(!camBusy&&now-lastSort>450){lastSort=now;resort()}
+    schedule(now);
+    jobs.slice().forEach(j=>{if(j.state==='fly'&&now>=j.t0+j.fly)startWork(j,now);if(j.state==='work')work(j,now)});
+    agents.forEach(a=>step(a,now,dt));
+    if(!finishing&&qi>=targets.length&&!jobs.length&&!camBusy){finishing=true;ending()}
+  }catch(err){console.error(err);teardown();return}
+  raf=requestAnimationFrame(tick);
+}
+
+function ending(){
+  H.pbSt.textContent='Tayyor ✓';
+  H.pbBar.style.width='100%';
+  agents.forEach(a=>{
+    a.state='leave';const left=Math.random()<.5;
+    a.rx=left?-90:innerWidth+90;a.ry=clamp(a.y+rnd(-200,200),-20,innerHeight+20);
+    setTimeout(()=>a.el.classList.add('off'),rnd(150,550)/speed);
+  });
+  camera(0,clamp(900+scrollY*.2,1200,2000)/speed);
+  const wait=setInterval(()=>{if(!camBusy){clearInterval(wait);setTimeout(()=>{if(running)finish()},300/speed)}},60);
+}
+function cleanup(){
+  running=false;building=false;finishing=false;camBusy=false;
+  cancelAnimationFrame(raf);
+  targets.forEach(t=>{const el=t.el;el.style.clipPath='';el.classList.remove('pb-t','pb-in');
+    el.getAnimations().forEach(an=>{if(an.id==='pb')an.cancel()})});
+  jobs=[];
+  root.classList.remove('pb');
+  $$('.pb-sel').forEach(n=>n.remove());
+  agents.forEach(a=>a.el.remove());agents=[];
+  const sc=$('#pbScan');if(sc)sc.classList.remove('go');
+}
+function finish(){
+  cleanup();finalizeCounts();
+  H.pbSt.textContent='Tayyor ✓';setHud();
+  clearTimeout(hideT);hideT=setTimeout(()=>{if(!touring)hideHud()},12000);
+}
+function teardown(){cleanup();finalizeCounts();scrollTo(0,0);setHud()}
+function skip(){teardown();H.pbSt.textContent='Tayyor ✓'}
+
+/* ---------- boshlash / qayta ---------- */
+function begin(){
+  root.classList.add('pb','pbx');
+  $$('.rv').forEach(e=>e.classList.add('in'));
+  scrollTo(0,0);
+  targets=collect();
+  targets.forEach(t=>{t.el.classList.remove('pb-in');t.el.classList.add('pb-t')});
+  mkAgents();
+  qi=0;built=0;joined=0;jobs=[];last=0;camBusy=false;finishing=false;building=true;running=true;
+  const t0=performance.now();
+  agents.forEach((a,i)=>a.joinAt=t0+i*28/speed);
+  nextAt=t0+600/speed;
+  H.pbSt.textContent='Sahifa skanerlanmoqda…';
+  setHud();showHud();
+  const sc=$('#pbScan');sc.classList.remove('go');void sc.offsetWidth;sc.classList.add('go');
+  raf=requestAnimationFrame(tick);
+}
+function replay(){
+  if(running)teardown();
+  stopTour();
+  begin();
+}
+
+/* ---------- Tur (avto-skroll) ---------- */
+function stopTour(){touring=false;clearTimeout(tourT);if(H.pbTour){H.pbTour.textContent='Tur';H.pbTour.classList.remove('on')}}
+function tour(){
+  if(running)return;
+  if(touring){stopTour();return}
+  const ids=['#top','#about','#works','#stack','#play','#contact'];let i=0;
+  touring=true;H.pbTour.textContent='Stop';H.pbTour.classList.add('on');
+  clearTimeout(hideT);
+  (function go(){
+    if(!touring)return;
+    const el=$(ids[i]);if(!el){stopTour();return}
+    el.scrollIntoView({behavior:'smooth',block:'start'});i++;
+    tourT=setTimeout(i<ids.length?go:()=>{stopTour();hideT=setTimeout(hideHud,6000)},2400/speed);
+  })();
+}
+
+/* ---------- foydalanuvchi skrolini bloklash (qurilish paytida) ---------- */
+const stopEv=e=>{if(building)e.preventDefault()};
+addEventListener('wheel',stopEv,{passive:false});
+addEventListener('touchmove',stopEv,{passive:false});
+addEventListener('keydown',e=>{if(building&&[' ','PageDown','PageUp','ArrowDown','ArrowUp','Home','End'].includes(e.key))e.preventDefault()});
+
+/* ---------- start ---------- */
+try{
+  mkUi();
+  const delay=document.getElementById('pre')?1300:250;   /* preloader bo'lsa, u ketgach boshlanadi */
+  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+  const fonts=document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,sleep(2500)]):Promise.resolve();
+  Promise.all([sleep(delay),fonts]).then(()=>{if(root.classList.contains('pb'))begin()});
+}catch(err){console.error(err);root.classList.remove('pb')}
 })();
 </script>
 </body>
